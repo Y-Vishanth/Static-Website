@@ -1,0 +1,5 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" role="img" aria-label="FinTrack icon">
+  <rect width="64" height="64" rx="12" fill="#0f172a" />
+  <path d="M14 42h8V26h-8v16zm14 0h8V18h-8v24zm14 0h8V32h-8v10z" fill="#38bdf8" />
+  <circle cx="18" cy="22" r="4" fill="#22c55e" />
+</svg>

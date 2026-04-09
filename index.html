@@ -1,0 +1,121 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta http-equiv="X-UA-Compatible" content="IE=edge" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta
+      name="description"
+      content="FinTrack Lite is a fast, static financial tracker for monitoring income, expenses, and cash flow."
+    />
+    <meta name="theme-color" content="#0f172a" />
+    <title>FinTrack Lite | Personal Financial Tracker</title>
+
+    <link rel="preload" href="assets/styles/main.css" as="style" />
+    <link rel="stylesheet" href="assets/styles/main.css" />
+    <link rel="icon" href="assets/icons/favicon.svg" type="image/svg+xml" />
+  </head>
+  <body>
+    <a class="skip-link" href="#main-content">Skip to content</a>
+
+    <header class="site-header">
+      <div class="container">
+        <h1>FinTrack Lite</h1>
+        <p class="subtitle">Production-ready static expense and income tracker.</p>
+      </div>
+    </header>
+
+    <main id="main-content" class="container layout" aria-live="polite">
+      <section class="card" aria-labelledby="summary-heading">
+        <h2 id="summary-heading">Overview</h2>
+        <div class="summary-grid" role="list">
+          <article role="listitem" class="metric metric-income">
+            <h3>Total Income</h3>
+            <p id="total-income">$0.00</p>
+          </article>
+          <article role="listitem" class="metric metric-expense">
+            <h3>Total Expenses</h3>
+            <p id="total-expense">$0.00</p>
+          </article>
+          <article role="listitem" class="metric metric-balance">
+            <h3>Net Balance</h3>
+            <p id="net-balance">$0.00</p>
+          </article>
+        </div>
+      </section>
+
+      <section class="card" aria-labelledby="entry-heading">
+        <h2 id="entry-heading">Add Transaction</h2>
+        <form id="entry-form" novalidate>
+          <div class="form-grid">
+            <label>
+              Type
+              <select name="type" required>
+                <option value="income">Income</option>
+                <option value="expense">Expense</option>
+              </select>
+            </label>
+
+            <label>
+              Category
+              <input name="category" type="text" maxlength="40" required placeholder="e.g. Salary, Food" />
+            </label>
+
+            <label>
+              Amount (USD)
+              <input name="amount" type="number" min="0.01" step="0.01" required placeholder="0.00" />
+            </label>
+
+            <label>
+              Date
+              <input name="date" type="date" required />
+            </label>
+
+            <label class="span-2">
+              Note
+              <input name="note" type="text" maxlength="120" placeholder="Optional description" />
+            </label>
+          </div>
+          <button type="submit">Add Transaction</button>
+          <p id="form-message" class="form-message" role="status"></p>
+        </form>
+      </section>
+
+      <section class="card" aria-labelledby="history-heading">
+        <div class="history-header">
+          <h2 id="history-heading">Transaction History</h2>
+          <div class="actions">
+            <label class="visually-hidden" for="search">Search transactions</label>
+            <input id="search" type="search" placeholder="Search by category or note" />
+            <button id="export-csv" type="button">Export CSV</button>
+          </div>
+        </div>
+
+        <div class="table-wrapper" role="region" aria-label="Transactions">
+          <table>
+            <thead>
+              <tr>
+                <th scope="col">Date</th>
+                <th scope="col">Type</th>
+                <th scope="col">Category</th>
+                <th scope="col">Note</th>
+                <th scope="col" class="align-right">Amount</th>
+                <th scope="col" class="align-right">Actions</th>
+              </tr>
+            </thead>
+            <tbody id="transaction-body"></tbody>
+          </table>
+          <p id="empty-state" class="empty-state">No transactions yet.</p>
+        </div>
+      </section>
+    </main>
+
+    <footer class="site-footer">
+      <div class="container">
+        <small>Built as a static production starter. Data is stored securely in your browser local storage.</small>
+      </div>
+    </footer>
+
+    <script src="assets/scripts/main.js" defer></script>
+  </body>
+</html>
