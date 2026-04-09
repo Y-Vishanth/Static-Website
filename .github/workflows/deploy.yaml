@@ -24,7 +24,7 @@ jobs:
 
       # Step 3: Sync files to S3
       - name: Upload to S3
-        run: aws s3 sync . s3://balance-bridge-site --delete --exclude ".git/*"
+        run: aws s3 sync . s3://balance-bridge-site --delete --exclude ".git/*" --exclude ".github/*" --exclude "README.md"
 
       # Step 4: Invalidate CloudFront cache
       - name: Invalidate CloudFront
