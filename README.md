@@ -2,7 +2,7 @@
 
 ---
 
-```markdown
+
 # Balance Bridge – Static Website Deployment with GitHub Actions & AWS
 
 ## 🚀 Project Overview
